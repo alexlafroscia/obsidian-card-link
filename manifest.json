@@ -1,9 +1,9 @@
 {
-  "id": "auto-card-link",
-  "name": "Auto Card Link",
+  "id": "card-link",
+  "name": "Card Link",
   "version": "2.0.0-beta.21",
   "minAppVersion": "1.10.0",
-  "description": "Automatically fetches metadata from a url and makes it as a card-styled link",
+  "description": "Render rich cards embeds for URLs or files",
   "author": "Nekoshita Yuki",
   "authorUrl": "https://github.com/nekoshita",
   "isDesktopOnly": false
