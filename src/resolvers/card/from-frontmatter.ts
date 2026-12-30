@@ -13,16 +13,16 @@ import { resolveComponentPropsFromCard } from "../card-to-component-props";
 
 export function resolveFileReference(
   link: InternalLink,
+  sourcePath: string,
   app: App,
 ): Result<TFile, string> {
   const { value: linkPath } = link;
 
-  const sourceFile = maybeOf(app.workspace.getActiveFile());
-  const file = sourceFile.andThen(({ path }) =>
-    maybeOf(app.metadataCache.getFirstLinkpathDest(linkPath, path)),
+  const file = maybeOf(
+    app.metadataCache.getFirstLinkpathDest(linkPath, sourcePath),
   );
 
-  return fromMaybe(`Could not resolve file \`${file}\``, file);
+  return fromMaybe(`Could not resolve file \`${linkPath}\``, file);
 }
 
 export function makeOnClickHandler(file: TFile, app: App) {

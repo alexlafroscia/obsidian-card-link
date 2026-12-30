@@ -1,4 +1,5 @@
-.markdown-reading-view .block-language-cardlink {
+.markdown-reading-view .block-language-cardlink,
+.markdown-reading-view .callout-cardlink {
   margin: var(--p-spacing) 0;
 }
 
