@@ -54,7 +54,7 @@ export default class ObsidianAutoCardLink extends Plugin {
     });
 
     this.addCommand({
-      id: "auto-card-link-paste-and-enhance",
+      id: "paste-and-enhance",
       name: "Paste URL and enhance to card link",
       editorCallback: async (editor: Editor) => {
         await this.manualPasteAndEnhanceURL(editor);
@@ -63,7 +63,7 @@ export default class ObsidianAutoCardLink extends Plugin {
     });
 
     this.addCommand({
-      id: "auto-card-link-enhance-selected-url",
+      id: "enhance-selected-url",
       name: "Enhance selected URL to card link",
       editorCheckCallback: (checking: boolean, editor: Editor) => {
         // if offline, not showing command
