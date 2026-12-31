@@ -1,6 +1,6 @@
 {
   "name": "obsidian-card-link",
-  "version": "3.0.0-beta.3",
+  "version": "3.0.0",
   "description": "Render rich cards embeds for URLs or files",
   "main": "main.js",
   "type": "module",
