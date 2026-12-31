@@ -1,7 +1,7 @@
 {
   "id": "card-link",
   "name": "Card Link",
-  "version": "3.0.0-beta.2",
+  "version": "3.0.0-beta.3",
   "minAppVersion": "1.10.0",
   "description": "Render rich cards embeds for URLs or files",
   "author": "Alex LaFroscia",
