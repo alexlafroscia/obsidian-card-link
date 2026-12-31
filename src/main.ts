@@ -14,6 +14,7 @@ import { linkRegex } from "src/regex";
 
 import { convertUrlToCodeBlock } from "./codeblock-generator";
 import { CodeBlockProcessor } from "./codeblock-processor";
+import { processCallouts } from "./callout-processor";
 import { FileCardListView } from "./bases-views/file-card-list";
 import { getViewOptions } from "./bases-views/file-card-list-config";
 
@@ -39,6 +40,10 @@ export default class ObsidianAutoCardLink extends Plugin {
           }),
         );
       },
+    );
+
+    this.registerMarkdownPostProcessor((el, context) =>
+      processCallouts(el, context, this.app),
     );
 
     this.registerBasesView("file-card-list", {

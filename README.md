@@ -40,6 +40,20 @@ image: https://obsidian.md/images/banner.png
 ​```
 ````
 
+# Callout syntax
+
+A card can also be rendered for another note, using a callout that contains a link to it:
+
+```markdown
+> [!cardlink] [[Some Other Note]]
+```
+
+The card is built from the frontmatter of the linked note, using the same attributes as the `cardlink` code block. If `title` is not set, the name of the note is used.
+
+Since this is a normal link as far as Obsidian is concerned, the linked note will show the reference in its backlinks. That isn't the case when the note is referenced through the `file` attribute of a code block.
+
+A `cardlink` callout without a link to a note in its title is left as a normal callout.
+
 # Customizing Style
 
 Card-styled link is styled by [styles.css](./styles.css). To customize, you can try making [CSS snippets](https://help.obsidian.md/How+to/Add+custom+styles#Use+Themes+and+or+CSS+snippets).

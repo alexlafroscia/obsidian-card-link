@@ -1,11 +1,13 @@
 import { App, MarkdownRenderChild, parseYaml } from "obsidian";
 import { of as maybeOf } from "true-myth/maybe";
-import { ok, tryOr } from "true-myth/result";
+import Result, { ok, tryOr } from "true-myth/result";
+import type { StandardSchemaV1 } from "true-myth/standard-schema";
 import { fromResult as taskFromResult, withRetries } from "true-myth/task";
 import { linear } from "true-myth/task/delay";
 import { fromMaybe, fromResult as maybeFromResult } from "true-myth/toolbelt";
 
 import {
+  type CodeblockContents,
   type FileEmbedContents,
   parseCodeblockContents,
 } from "../schema/code-block-contents";
@@ -33,36 +35,39 @@ export type RenderingContext = {
   containerEl: HTMLElement;
 };
 
-export class CodeBlockProcessor extends MarkdownRenderChild {
-  /**
-   * The raw contents of the codeblock being rendered
-   */
-  private source: string;
+type ParseError = string | StandardSchemaV1.FailureResult;
 
+/**
+ * Renders a card into the container element, regardless of which Markdown
+ * syntax was used to describe it
+ */
+export abstract class CardProcessor extends MarkdownRenderChild {
   /**
-   * The path to the file rendering the codeblock
+   * The path to the file rendering the card
    *
-   * This is necessary to resolve a "self"-referencing file card
+   * This is necessary to resolve links relative to that file, including a
+   * "self"-referencing file card
    */
   private sourcePath: string;
 
   private context: RenderingContext;
 
-  constructor(source: string, sourcePath: string, context: RenderingContext) {
+  constructor(sourcePath: string, context: RenderingContext) {
     super(context.containerEl);
 
-    this.source = source;
     this.sourcePath = sourcePath;
     this.context = context;
   }
 
+  /**
+   * Determine what should be rendered in the card
+   */
+  protected abstract parseContents(): Result<CodeblockContents, ParseError>;
+
   async onload() {
     const codeblockRenderer = withRetries(
       () =>
-        taskFromResult(
-          tryOr("Failed to parse YAML", () => parseYaml(this.source)),
-        )
-          .andThen((yaml) => parseCodeblockContents(yaml))
+        taskFromResult(this.parseContents())
           .andThen((contents) => {
             if ("file" in contents) {
               return this.createFileCardRenderer(contents, this.containerEl);
@@ -105,7 +110,7 @@ export class CodeBlockProcessor extends MarkdownRenderChild {
       ? { type: "internal", value: this.sourcePath }
       : file;
 
-    return resolveFileReference(link, this.context.app)
+    return resolveFileReference(link, this.sourcePath, this.context.app)
       .andThen((file) =>
         fromMaybe(
           [`Frontmatter for "${link.value}" not loaded into cache`],
@@ -113,9 +118,11 @@ export class CodeBlockProcessor extends MarkdownRenderChild {
         ).map((frontmatter) => [file, frontmatter] as const),
       )
       .andThen(([file, frontmatter]) =>
-        resolveFileCardProps(frontmatter, file, this.context.app),
+        resolveFileCardProps(frontmatter, file, this.context.app).map(
+          (props) => [file, props] as const,
+        ),
       )
-      .map((props) => {
+      .map(([file, props]) => {
         const codeblockRenderer = isSelfReference
           ? // A "self" reference should link to the URL; otherwise the file contains
             // a link to itself, which isn't that useful!
@@ -127,8 +134,8 @@ export class CodeBlockProcessor extends MarkdownRenderChild {
         this.registerEvent(
           this.context.app.metadataCache.on(
             "changed",
-            (file, _data, { frontmatter }) => {
-              if (file.path === link.value) {
+            (changedFile, _data, { frontmatter }) => {
+              if (changedFile.path === file.path) {
                 const maybeUpdatedProps = maybeOf(frontmatter).andThen(
                   (frontmatter) =>
                     maybeFromResult(
@@ -157,5 +164,27 @@ export class CodeBlockProcessor extends MarkdownRenderChild {
 
   private createErrorRenderer(props: ErrorProps) {
     return new ErrorCodeblockRenderer(props, this.context);
+  }
+}
+
+/**
+ * Renders a card described by the YAML contents of a codeblock
+ */
+export class CodeBlockProcessor extends CardProcessor {
+  /**
+   * The raw contents of the codeblock being rendered
+   */
+  private source: string;
+
+  constructor(source: string, sourcePath: string, context: RenderingContext) {
+    super(sourcePath, context);
+
+    this.source = source;
+  }
+
+  protected parseContents() {
+    return tryOr<unknown, ParseError>("Failed to parse YAML", () =>
+      parseYaml(this.source),
+    ).andThen((yaml) => parseCodeblockContents(yaml));
   }
 }
