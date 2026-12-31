@@ -206,7 +206,7 @@ export default class ObsidianAutoCardLink extends Plugin {
   }
 
   onunload() {
-    console.log("unloading auto-card-link");
+    console.log("unloading card-link");
   }
 
   private async loadSettings() {
