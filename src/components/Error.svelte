@@ -29,12 +29,12 @@
   </ul>
 {/snippet}
 
-<div class="auto-card-link-error-container">
+<div class="card-link-error-container">
   {@render children({ title, messages })}
 </div>
 
 <style>
-  .auto-card-link-error-container {
+  .card-link-error-container {
     max-width: 780px;
     border-radius: var(--error-card-radius, var(--radius-s));
     overflow: hidden;

@@ -12,7 +12,7 @@
 
   $effect(() => {
     new ButtonComponent(wrapper!)
-      .setClass("auto-card-link-copy-url")
+      .setClass("card-link-copy-url")
       .setClass("clickable-icon")
       .setIcon(icon)
       .setTooltip(tooltip)
