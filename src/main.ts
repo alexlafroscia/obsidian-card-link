@@ -4,8 +4,8 @@ import { Plugin, MarkdownView, Editor, Menu, MenuItem, Notice } from "obsidian";
 import Task from "true-myth/task";
 
 import {
-  type ObsidianAutoCardLinkSettings,
-  ObsidianAutoCardLinkSettingTab,
+  type CardLinkSettings,
+  CardLinkSettingTab,
   DEFAULT_SETTINGS,
 } from "src/settings";
 import { EditorExtensions } from "src/editor_enhancements";
@@ -24,8 +24,8 @@ function notifyUserOfError<T>(task: Task<T, string>): Task<T, void> {
   });
 }
 
-export default class ObsidianAutoCardLink extends Plugin {
-  settings?: ObsidianAutoCardLinkSettings;
+export default class CardLinkPlugin extends Plugin {
+  settings?: CardLinkSettings;
 
   async onload() {
     await this.loadSettings();
@@ -85,7 +85,7 @@ export default class ObsidianAutoCardLink extends Plugin {
 
     this.registerEvent(this.app.workspace.on("editor-menu", this.onEditorMenu));
 
-    this.addSettingTab(new ObsidianAutoCardLinkSettingTab(this.app, this));
+    this.addSettingTab(new CardLinkSettingTab(this.app, this));
   }
 
   private enhanceSelectedURL(editor: Editor): void {

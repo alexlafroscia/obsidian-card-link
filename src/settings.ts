@@ -1,21 +1,21 @@
 import { App, PluginSettingTab, Setting } from "obsidian";
 
-import ObsidianAutoCardLink from "src/main";
+import CardLinkPlugin from "src/main";
 
-export interface ObsidianAutoCardLinkSettings {
+export interface CardLinkSettings {
   showInMenuItem: boolean;
   enhanceDefaultPaste: boolean;
 }
 
-export const DEFAULT_SETTINGS: ObsidianAutoCardLinkSettings = {
+export const DEFAULT_SETTINGS: CardLinkSettings = {
   showInMenuItem: true,
   enhanceDefaultPaste: false,
 };
 
-export class ObsidianAutoCardLinkSettingTab extends PluginSettingTab {
-  plugin: ObsidianAutoCardLink;
+export class CardLinkSettingTab extends PluginSettingTab {
+  plugin: CardLinkPlugin;
 
-  constructor(app: App, plugin: ObsidianAutoCardLink) {
+  constructor(app: App, plugin: CardLinkPlugin) {
     super(app, plugin);
     this.plugin = plugin;
   }
