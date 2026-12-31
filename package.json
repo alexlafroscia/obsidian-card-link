@@ -15,14 +15,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/nekoshita/obsidian-auto-card-link.git"
+    "url": "git+https://github.com/alexlafroscia/obsidian-card-link.git"
   },
   "author": "Alex LaFroscia",
   "license": "MIT",
   "bugs": {
-    "url": "https://github.com/nekoshita/obsidian-auto-card-link/issues"
+    "url": "https://github.com/alexlafroscia/obsidian-card-link/issues"
   },
-  "homepage": "https://github.com/nekoshita/obsidian-auto-card-link#readme",
+  "homepage": "https://github.com/alexlafroscia/obsidian-card-link#readme",
   "dependencies": {
     "svelte-imperative": "^3.0.0",
     "true-myth": "^9.2.0",
